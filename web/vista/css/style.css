@@ -1,0 +1,180 @@
+/* =====================
+   ESTILOS GENERALES
+===================== */
+* {
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+body {
+  margin: 0;
+  background: #f4f6f8;
+  color: #222;
+}
+
+/* =====================
+   CABECERA Y MENÚ
+===================== */
+.header {
+  background: #dce9f8;
+  padding: 15px;
+  border-bottom: 2px solid #b7cce4;
+}
+.tabs {
+  display: flex;
+  gap: 10px;
+}
+.tab {
+  padding: 10px 16px;
+  border: 1px solid #9dc2eb;
+  background: white;
+  cursor: pointer;
+  border-radius: 4px;
+}
+.tab.active {
+  background: #5aa0e6;
+  color: white;
+}
+.menu {
+  margin-top: 10px;
+  display: flex;
+  gap: 8px;
+}
+.menu-btn {
+  padding: 8px 14px;
+  border: 1px solid #9dc2eb;
+  background: white;
+  cursor: pointer;
+  border-radius: 4px;
+}
+.menu-btn.active {
+  background: #5aa0e6;
+  color: white;
+}
+
+/* =====================
+   ESTRUCTURA PRINCIPAL
+===================== */
+.layout {
+  display: flex;
+  padding: 20px;
+  gap: 20px;
+}
+.sidebar {
+  width: 200px;
+  border-right: 2px solid #ddd;
+  padding: 10px;
+}
+.side-link {
+  display: block;
+  color: #2b6aa3;
+  text-decoration: underline;
+  margin: 10px 0;
+  cursor: pointer;
+}
+.side-link.hidden {
+  display: none;
+}
+.content {
+  flex: 1;
+}
+
+/* =====================
+   TARJETAS Y FORMULARIOS
+===================== */
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 6px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+.card h2 {
+  margin-top: 0;
+}
+label {
+  display: block;
+  margin-top: 12px;
+  font-weight: bold;
+}
+input, textarea {
+  width: 100%;
+  padding: 8px;
+  margin-top: 4px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+.buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 15px;
+}
+.btn {
+  padding: 8px 14px;
+  border-radius: 5px;
+  border: 1px solid #aaa;
+  cursor: pointer;
+}
+.btn.primary {
+  background: #2b6aa3;
+  color: white;
+}
+.btn.ghost {
+  background: transparent;
+  border: 1px solid #bbb;
+}
+
+/* =====================
+   FORMULARIO DE OFERTAS
+===================== */
+.oferta-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.offer-left {
+  flex: 1;
+  min-width: 250px;
+}
+.offer-right {
+  flex: 1;
+  min-width: 250px;
+}
+.image-box {
+  width: 120px;
+  height: 120px;
+  border: 2px dashed #bcd8f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  margin-bottom: 10px;
+}
+
+/* =====================
+   PIE DE PÁGINA
+===================== */
+.footer {
+  text-align: center;
+  padding: 10px;
+  color: #666;
+  font-size: 13px;
+}
+
+/* =====================
+   UTILIDADES
+===================== */
+.hidden {
+  display: none;
+}
+
+@media (max-width: 800px) {
+  .layout {
+    flex-direction: column;
+  }
+  .sidebar {
+    border-right: none;
+    border-bottom: 1px solid #ddd;
+  }
+}
+
+

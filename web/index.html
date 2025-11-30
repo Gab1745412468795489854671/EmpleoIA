@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EmpleoIA</title>
+  <link rel="stylesheet" href="vista/css/style.css">
+  <style>
+    /* Estilo rápido para que el input file se vea como botón */
+    .file-input-wrapper {
+      position: relative;
+      overflow: hidden;
+      display: inline-block;
+      margin-bottom: 15px;
+    }
+
+    .file-input-wrapper button {
+      border: 1px solid #ccc;
+      color: #333;
+      background-color: #f9f9f9;
+      padding: 8px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .file-input-wrapper input[type=file] {
+      font-size: 100px;
+      position: absolute;
+      left: 0;
+      top: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .file-name {
+      display: block;
+      margin-top: 5px;
+      font-size: 14px;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <nav class="tabs">
+      <button class="tab active" data-tab="usuario">Usuario</button>
+      <button class="tab" data-tab="empresa">Empresa</button>
+    </nav>
+
+    <div class="menu">
+      <button class="menu-btn active" data-view="registrar">Registrar</button>
+      <button class="menu-btn" data-view="ingresar">Ingresar</button>
+      <button class="menu-btn" data-view="ofertas">Ofertas</button>
+      <button class="menu-btn" data-view="recomendaciones">Recomendaciones</button>
+      <button class="menu-btn" data-view="salir">Salir</button>
+    </div>
+  </header>
+
+  <!-- MAIN LAYOUT -->
+  <main class="layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <a href="#" class="side-link" data-section="usuario-detalles">Detalles Usuario</a>
+      <a href="#" class="side-link" data-section="usuario-habilidades">Habilidades</a>
+      <a href="#" class="side-link hidden" data-section="empresa-detalles">Detalles Empresa</a>
+      <a href="#" class="side-link hidden" data-section="empresa-publicar">Publicar Oferta</a>
+    </aside>
+
+    <!-- Main Content -->
+    <section class="content">
+
+      <!-- ========================================== -->
+      <!-- Usuario: Detalles -->
+      <!-- ========================================== -->
+      <div class="card view" id="usuario-detalles">
+        <h2>Detalles Usuario</h2>
+        <form action="RegistrarUsuario" method="POST">
+          <label>Nombre:</label>
+          <input type="text" name="nombre" required>
+          <label>Apellidos:</label>
+          <input type="text" name="apellidos">
+          <label>Correo:</label>
+          <input type="email" name="correo" required>
+          <label>Contraseña:</label>
+          <input type="password" name="clave" required>
+          <label>Confirmar contraseña:</label>
+          <input type="password" name="clave2" required>
+          <div class="buttons">
+            <button type="button" class="btn ghost">Regresar</button>
+            <button type="submit" class="btn primary">Siguiente</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- Usuario: Habilidades -->
+      <!-- ========================================== -->
+      <div class="card view hidden" id="usuario-habilidades">
+        <h2>Habilidades</h2>
+        <form action="RegistrarUsuario_habilidades" method="POST">
+          <label>Profesión:</label>
+          <input type="text" name="profesion" required placeholder="Ej: Desarrollador Web">
+          <label>Habilidades:</label>
+          <textarea rows="5" name="habilidades" required placeholder="Ej: Java, Python, SQL, Trabajo en equipo, Liderazgo..."></textarea>
+          <div class="buttons">
+            <button type="button" class="btn ghost" onclick="history.back()">Regresar</button>
+            <button type="submit" class="btn primary">Registrar</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- Empresa: Detalles -->
+      <!-- ========================================== -->
+      <div class="card view hidden" id="empresa-detalles">
+        <h2>Detalles Empresa</h2>
+        <form action="RegistrarEmpresa" method="POST">
+          <label>Nombre(Empresa):</label>
+          <input type="text" name="nombre" required>
+          <label>Razón Social:</label>
+          <input type="text" name="razon" required>
+          <label>Correo:</label>
+          <input type="email" name="correo" required>
+          <label>RUC:</label>
+          <input type="text" name="ruc" required>
+          <label>Rubro:</label>
+          <input type="text" name="rubro">
+          <label>Contraseña:</label>
+          <input type="password" name="clave" required>
+          <div class="buttons">
+            <button type="button" class="btn ghost">Regresar</button>
+            <button type="submit" class="btn primary">Registrar</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- Empresa: Publicar Oferta -->
+      <!-- ========================================== -->
+      <div class="card view hidden" id="empresa-publicar">
+        <h2>Registrar Ofertas</h2>
+        <form action="RegistrarOferta" method="POST" enctype="multipart/form-data" class="oferta-form">
+          <div class="offer-left">
+
+            <div class="file-input-wrapper">
+              <button type="button">Seleccionar Archivo</button>
+              <input type="file" name="archivo" accept=".jpg,.jpeg,.png,.pdf,.doc,.docx" onchange="document.getElementById('file-name').textContent = this.files[0].name">
+              <span id="file-name" class="file-name">Ningún archivo seleccionado</span>
+            </div>
+
+            <label>Trabajo:</label>
+            <input type="text" name="trabajo" required>
+
+            <label>Descripción:</label>
+            <input type="text" name="descripcion" required>
+
+            <label>Pago:</label>
+            <input type="text" name="pago">
+
+            <label>Habilidad:</label>
+            <input type="text" name="habilidad">
+          </div>
+
+          <div class="offer-right">
+            <h3>Filtro rápido</h3>
+
+            <label>Sector:</label>
+            <input type="text" name="sector">
+
+            <label>Ubicación:</label>
+            <input type="text" name="ubicacion">
+
+            <label>Nivel de estudios:</label>
+            <input type="text" name="estudios">
+          </div>
+
+          <div class="buttons">
+            <button type="button" class="btn ghost">Cancelar</button>
+            <button type="submit" class="btn primary">Publicar</button>
+          </div>
+        </form>
+      </div>
+
+    </section>
+  </main>
+
+  <footer class="footer">
+    © 2025 EmpleoIA — Prototipo
+  </footer>
+
+  <script src="vista/js/main.js"></script>
+
+</body>
+</html>
